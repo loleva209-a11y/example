@@ -1,605 +1,531 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Origami Fold</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎄 Christmas & New Year English Quiz 🎄</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: 'Segoe UI', Tahoma, sans-serif;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-}
-.game {
-  background: white;
-  border-radius: 24px;
-  padding: 24px;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-  max-width: 640px;
-  width: 100%;
-}
-h1 {
-  text-align: center;
-  color: #333;
-  margin: 0 0 20px;
-  font-size: 32px;
-}
-.menu { text-align: center; margin-bottom: 20px; }
-.menu button {
-  font-size: 18px;
-  padding: 14px 44px;
-  border: none;
-  background: linear-gradient(135deg, #667eea, #764ba2);
-  color: white;
-  border-radius: 12px;
-  cursor: pointer;
-  font-weight: bold;
-  transition: transform 0.2s;
-}
-.menu button:hover { transform: scale(1.05); }
-.levels {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
-  gap: 8px;
-}
-.levels button {
-  aspect-ratio: 1;
-  font-size: 18px;
-  font-weight: bold;
-  border: none;
-  background: #eee;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-.levels button:hover { background: #dde; transform: scale(1.05); }
-.levels button.done { background: #4caf50; color: white; }
-.level-title {
-  text-align: center;
-  font-size: 20px;
-  color: #333;
-  margin-bottom: 12px;
-  font-weight: bold;
-}
-.target-preview {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  justify-content: center;
-  margin-bottom: 12px;
-  font-size: 13px;
-  color: #666;
-}
-.target-grid {
-  display: grid;
-  gap: 1px;
-  border: 1px solid #ddd;
-  padding: 1px;
-  background: #ddd;
-  border-radius: 4px;
-}
-canvas {
-  display: block;
-  margin: 0 auto;
-  border-radius: 12px;
-  cursor: pointer;
-  background: #fafafa;
-  max-width: 100%;
-}
-.controls {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: 16px;
-}
-.controls button {
-  flex: 1;
-  padding: 10px;
-  border: none;
-  background: #667eea;
-  color: white;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: 600;
-  transition: all 0.2s;
-}
-.controls button:hover:not(:disabled) { background: #5a6fd8; }
-.controls button:disabled { background: #ccc; cursor: not-allowed; }
-.solved {
-  text-align: center;
-  margin-top: 16px;
-  padding: 14px;
-  background: #e8f5e9;
-  border-radius: 12px;
-  color: #2e7d32;
-  font-size: 18px;
-  font-weight: bold;
-}
-.solved button {
-  margin-top: 10px;
-  padding: 10px 30px;
-  border: none;
-  background: #4caf50;
-  color: white;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 15px;
-  font-weight: bold;
-}
-.solved button:hover { background: #43a047; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: #fff;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(2px 2px at 20px 30px, white, transparent),
+      radial-gradient(2px 2px at 40px 70px, white, transparent),
+      radial-gradient(1px 1px at 90px 40px, white, transparent),
+      radial-gradient(1px 1px at 130px 80px, white, transparent),
+      radial-gradient(2px 2px at 160px 20px, white, transparent);
+    background-size: 200px 200px;
+    animation: snow 25s linear infinite;
+    pointer-events: none;
+    opacity: 0.35;
+  }
+  @keyframes snow {
+    from { background-position: 0 0; }
+    to { background-position: 200px 200px; }
+  }
+  .layout {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .tasks { flex: 1; min-width: 0; }
+  .tree-panel {
+    width: 320px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 20px;
+    align-self: flex-start;
+  }
+  .tree-card {
+    background: rgba(255,255,255,0.08);
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 15px;
+    backdrop-filter: blur(10px);
+  }
+  .tree-svg { width: 100%; height: auto; display: block; }
+  .progress {
+    text-align: center;
+    margin-top: 12px;
+    font-weight: bold;
+    color: #ffd700;
+  }
+  .progress-bar {
+    height: 12px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff6b6b, #ffd700);
+    width: 0%;
+    transition: width 0.5s;
+  }
+  .task {
+    background: rgba(255,255,255,0.07);
+    border: 2px solid rgba(255,255,255,0.15);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(8px);
+    transition: all 0.4s;
+  }
+  .task.completed {
+    border-color: #ffd700;
+    box-shadow: 0 0 20px rgba(255,215,0,0.35);
+  }
+  h1 {
+    text-align: center;
+    color: #ffd700;
+    font-size: 2em;
+    margin: 20px 0;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+  }
+  h2 {
+    color: #ffd700;
+    margin-top: 0;
+    font-size: 1.2em;
+  }
+  .options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 15px;
+  }
+  .options button {
+    padding: 12px 16px;
+    background: rgba(255,255,255,0.1);
+    border: 2px solid rgba(255,255,255,0.3);
+    color: #fff;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: all 0.2s;
+  }
+  .options button:hover:not(:disabled) {
+    background: rgba(255,255,255,0.2);
+    transform: translateY(-2px);
+  }
+  .options button:disabled { cursor: default; opacity: 0.8; }
+  .options button.correct { background: #2e7d32; border-color: #4caf50; }
+  .options button.wrong { background: #c62828; border-color: #ef5350; }
+  ol.sentences { padding-left: 25px; }
+  ol.sentences li { margin: 14px 0; line-height: 1.9; }
+  input.blank {
+    background: rgba(255,255,255,0.15);
+    border: 2px solid rgba(255,255,255,0.3);
+    color: #ffd700;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 1em;
+    width: 170px;
+    transition: all 0.3s;
+  }
+  input.blank:focus { outline: none; border-color: #ffd700; }
+  input.blank.correct { background: rgba(76,175,80,0.4); border-color: #4caf50; }
+  input.blank.wrong { background: rgba(239,83,80,0.4); border-color: #ef5350; }
+  .check-btn {
+    padding: 10px 24px;
+    background: linear-gradient(135deg, #d32f2f, #c62828);
+    border: none;
+    color: #fff;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1em;
+    margin-top: 12px;
+    transition: all 0.2s;
+  }
+  .check-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(211,47,47,0.5); }
+  .check-btn:disabled { opacity: 0.6; cursor: default; transform: none; }
+  .teacher-btn {
+    padding: 10px 24px;
+    background: linear-gradient(135deg, #2e7d32, #1b5e20);
+    border: none;
+    color: #fff;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1em;
+    margin-top: 12px;
+    transition: all 0.2s;
+  }
+  .teacher-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(46,125,50,0.5); }
+  .teacher-btn:disabled { opacity: 0.6; cursor: default; }
+  .feedback { margin-top: 12px; font-weight: bold; min-height: 24px; }
+  .feedback.ok { color: #4caf50; }
+  .feedback.err { color: #ef5350; }
+  .questions-list p {
+    margin: 10px 0;
+    padding: 10px 14px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 8px;
+    border-left: 3px solid #ffd700;
+  }
+  .reading-text {
+    background: rgba(255,255,255,0.06);
+    padding: 15px 20px;
+    border-radius: 10px;
+    line-height: 1.75;
+    border-left: 4px solid #ffd700;
+  }
+  .star-title { color: #ffd700; text-align: center; font-size: 1.3em; margin-bottom: 12px; }
+  .bulb { transition: fill 0.6s, filter 0.6s; }
+  .bulb.lit { filter: url(#glow); }
+  #star.lit { animation: pulse 1s infinite alternate; transform-box: fill-box; transform-origin: center; }
+  @keyframes pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.18); }
+  }
+  @media (max-width: 900px) {
+    .layout { flex-direction: column; }
+    .tree-panel { width: 100%; position: static; order: -1; }
+    .tree-card { max-width: 300px; margin: 0 auto; }
+    .options { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
-<div class="game" id="app"></div>
+<h1>🎄 Christmas &amp; New Year English Quiz 🎄</h1>
+
+<div class="layout">
+  <div class="tasks">
+
+    <!-- Task 1 -->
+    <div class="task" id="task1">
+      <h2>Task 1: Where is this dish from?</h2>
+      <p>🍮 A dark, moist steamed pudding full of dried fruit and spices. It is served flaming with brandy butter on Christmas Day. Where is it traditional?</p>
+      <div class="options">
+        <button onclick="checkOption(this, false, 1)">Italy</button>
+        <button onclick="checkOption(this, true, 1)">The United Kingdom 🇬🇧</button>
+        <button onclick="checkOption(this, false, 1)">Spain</button>
+        <button onclick="checkOption(this, false, 1)">Mexico</button>
+      </div>
+      <div class="feedback" id="fb1"></div>
+    </div>
+
+    <!-- Task 2 -->
+    <div class="task" id="task2">
+      <h2>Task 2: Where is this dish from?</h2>
+      <p>🍞 A tall, sweet bread with raisins and candied fruit, often shaped like a dome. It is eaten at Christmas and New Year. Where is it traditional?</p>
+      <div class="options">
+        <button onclick="checkOption(this, false, 2)">Germany</button>
+        <button onclick="checkOption(this, false, 2)">France</button>
+        <button onclick="checkOption(this, true, 2)">Italy 🇮🇹</button>
+        <button onclick="checkOption(this, false, 2)">The USA</button>
+      </div>
+      <div class="feedback" id="fb2"></div>
+    </div>
+
+    <!-- Task 3 -->
+    <div class="task" id="task3">
+      <h2>Task 3: Past Simple</h2>
+      <p>Fill in the correct form of the verb in <b>Past Simple</b>:</p>
+      <ol class="sentences">
+        <li>Last Christmas we <input class="blank" data-answers="decorated"> (decorate) the tree together.</li>
+        <li>She <input class="blank" data-answers="baked"> (bake) a delicious gingerbread house.</li>
+        <li>They <input class="blank" data-answers="opened"> (open) their presents in the morning.</li>
+        <li>Santa <input class="blank" data-answers="brought"> (bring) me a new bicycle last year.</li>
+        <li>We <input class="blank" data-answers="sang"> (sing) carols in the evening.</li>
+      </ol>
+      <button class="check-btn" onclick="checkTask(3)">Check</button>
+      <div class="feedback" id="fb3"></div>
+    </div>
+
+    <!-- Task 4 -->
+    <div class="task" id="task4">
+      <h2>Task 4: Past Continuous</h2>
+      <p>Fill in the correct form of the verb in <b>Past Continuous</b>:</p>
+      <ol class="sentences">
+        <li>While I <input class="blank" data-answers="was wrapping"> (wrap) the gifts, my mother was cooking dinner.</li>
+        <li>They <input class="blank" data-answers="were watching"> (watch) fireworks at midnight.</li>
+        <li>It <input class="blank" data-answers="was snowing"> (snow) heavily outside.</li>
+        <li>The children <input class="blank" data-answers="were playing"> (play) in the snow.</li>
+        <li>I <input class="blank" data-answers="was writing"> (write) Christmas cards when the phone rang.</li>
+      </ol>
+      <button class="check-btn" onclick="checkTask(4)">Check</button>
+      <div class="feedback" id="fb4"></div>
+    </div>
+
+    <!-- Task 5 -->
+    <div class="task" id="task5">
+      <h2>Task 5: Present Perfect</h2>
+      <p>Fill in the correct form of the verb in <b>Present Perfect</b>:</p>
+      <ol class="sentences">
+        <li>I <input class="blank" data-answers="have already bought|'ve already bought"> (already / buy) a Christmas tree.</li>
+        <li>She <input class="blank" data-answers="has never seen"> (never / see) snow in her life.</li>
+        <li>We <input class="blank" data-answers="have just finished|'ve just finished"> (just / finish) decorating the house.</li>
+        <li>They <input class="blank" data-answers="have lived|'ve lived"> (live) in this city for ten years.</li>
+        <li>He <input class="blank" data-answers="has already sent"> (already / send) his New Year's greetings.</li>
+      </ol>
+      <button class="check-btn" onclick="checkTask(5)">Check</button>
+      <div class="feedback" id="fb5"></div>
+    </div>
+
+    <!-- Task 6 -->
+    <div class="task" id="task6">
+      <h2>Task 6: Present Simple &amp; Present Continuous</h2>
+      <p>Fill in the correct form of the verb (<b>Present Simple</b> or <b>Present Continuous</b>):</p>
+      <ol class="sentences">
+        <li>Every year Santa <input class="blank" data-answers="comes"> (come) on Christmas Eve.</li>
+        <li>Look! The children <input class="blank" data-answers="are opening"> (open) their presents now.</li>
+        <li>My mother always <input class="blank" data-answers="cooks"> (cook) a big dinner on Christmas.</li>
+        <li>Right now we <input class="blank" data-answers="are drinking"> (drink) hot chocolate by the fireplace.</li>
+        <li>He usually <input class="blank" data-answers="wears"> (wear) a funny sweater at Christmas.</li>
+      </ol>
+      <button class="check-btn" onclick="checkTask(6)">Check</button>
+      <div class="feedback" id="fb6"></div>
+    </div>
+
+    <!-- Task 7 -->
+    <div class="task" id="task7">
+      <h2>Task 7: Speaking — Christmas Traditions</h2>
+      <p>Answer the questions aloud:</p>
+      <div class="questions-list">
+        <p>1. What is the most important Christmas tradition in your family?</p>
+        <p>2. How do people in your country usually celebrate Christmas?</p>
+        <p>3. What do you usually do on Christmas Eve?</p>
+      </div>
+      <button class="teacher-btn" onclick="lightBulb(7, true, this)">🌟 Teacher: Light the bulb!</button>
+      <div class="feedback" id="fb7"></div>
+    </div>
+
+    <!-- Task 8 -->
+    <div class="task" id="task8">
+      <h2>Task 8: Speaking — Holiday Food</h2>
+      <p>Answer the questions aloud:</p>
+      <div class="questions-list">
+        <p>1. What is your favourite holiday dish? Describe it.</p>
+        <p>2. Do you help to cook for the holidays? How?</p>
+        <p>3. What food do people in your country eat at New Year?</p>
+      </div>
+      <button class="teacher-btn" onclick="lightBulb(8, true, this)">🌟 Teacher: Light the bulb!</button>
+      <div class="feedback" id="fb8"></div>
+    </div>
+
+    <!-- Task 9 -->
+    <div class="task" id="task9">
+      <h2>Task 9: Speaking — New Year's Resolutions</h2>
+      <p>Answer the questions aloud:</p>
+      <div class="questions-list">
+        <p>1. What is a New Year's resolution?</p>
+        <p>2. Have you ever made a New Year's resolution? What was it?</p>
+        <p>3. What is your resolution for this year?</p>
+      </div>
+      <button class="teacher-btn" onclick="lightBulb(9, true, this)">🌟 Teacher: Light the bulb!</button>
+      <div class="feedback" id="fb9"></div>
+    </div>
+
+    <!-- Task 10 -->
+    <div class="task" id="task10">
+      <h2>Task 10: Speaking — Winter Activities</h2>
+      <p>Answer the questions aloud:</p>
+      <div class="questions-list">
+        <p>1. What winter activities do you enjoy?</p>
+        <p>2. Have you ever built a snowman or made a snow angel?</p>
+        <p>3. What do you like to do on a cold winter evening?</p>
+      </div>
+      <button class="teacher-btn" onclick="lightBulb(10, true, this)">🌟 Teacher: Light the bulb!</button>
+      <div class="feedback" id="fb10"></div>
+    </div>
+
+    <!-- Task 11 -->
+    <div class="task" id="task11">
+      <h2 class="star-title">🌟 Task 11: Reading — Light the Star! 🌟</h2>
+      <p>Read the text carefully, then answer the questions below.</p>
+      <div class="reading-text">
+        <h3 style="color:#ffd700; margin-top:0;">The Magical Christmas Eve</h3>
+        <p>Christmas Eve is a special night for many families around the world. In the evening, families usually gather for a big dinner. In some countries, people eat twelve dishes — one for each apostle. After dinner, children hang stockings near the fireplace and leave cookies and milk for Santa. They go to bed early, but they often can't sleep because they are so excited. While the children are sleeping, parents quietly put presents under the tree. On Christmas morning, everyone wakes up early and runs to the Christmas tree. The children are very happy to find gifts in their stockings. Then the whole family has breakfast together and spends the day playing games, watching movies, and visiting relatives. Christmas is a time for love, joy, and being together.</p>
+      </div>
+      <p style="margin-top:16px;"><b>Answer the questions:</b></p>
+      <ol class="sentences">
+        <li>What do families usually do in the evening on Christmas Eve?<br>
+          <input class="blank" style="width:90%; margin-top:6px;" data-answers="gather for a big dinner|have a big dinner|they gather for a big dinner|families gather for a big dinner">
+        </li>
+        <li>What do children leave for Santa?<br>
+          <input class="blank" style="width:90%; margin-top:6px;" data-answers="cookies and milk|they leave cookies and milk">
+        </li>
+        <li>Why do children often can't sleep?<br>
+          <input class="blank" style="width:90%; margin-top:6px;" data-answers="because they are so excited|because they are excited|they are so excited|they are excited">
+        </li>
+        <li>What do parents do while the children are sleeping?<br>
+          <input class="blank" style="width:90%; margin-top:6px;" data-answers="put presents under the tree|they put presents under the tree|parents put presents under the tree">
+        </li>
+        <li>What is Christmas a time for?<br>
+          <input class="blank" style="width:90%; margin-top:6px;" data-answers="love, joy, and being together|for love, joy, and being together|love, joy and being together|love joy and being together">
+        </li>
+      </ol>
+      <button class="check-btn" onclick="checkTask(11)">Check &amp; Light the Star</button>
+      <div class="feedback" id="fb11"></div>
+    </div>
+
+  </div>
+
+  <!-- TREE -->
+  <div class="tree-panel">
+    <div class="tree-card">
+      <svg viewBox="0 0 220 420" class="tree-svg">
+        <defs>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="4" result="b"/>
+            <feMerge>
+              <feMergeNode in="b"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- Star -->
+        <polygon id="star" points="110,25 116,40 132,42 120,53 124,69 110,60 96,69 100,53 88,42 104,40" fill="#555" stroke="#333" stroke-width="1.5"/>
+
+        <!-- Tree layers -->
+        <polygon points="110,70 55,180 165,180" fill="#0b6e2e" stroke="#084d20" stroke-width="2"/>
+        <polygon points="110,130 40,260 180,260" fill="#0a5c27" stroke="#084d20" stroke-width="2"/>
+        <polygon points="110,200 25,360 195,360" fill="#094a1f" stroke="#083d1a" stroke-width="2"/>
+        <rect x="100" y="360" width="20" height="40" fill="#6b4226" stroke="#4a2c18" stroke-width="1"/>
+
+        <!-- Bulbs -->
+        <circle id="bulb1"  class="bulb" cx="100" cy="140" r="9" fill="#555" stroke="#333" stroke-width="1"/>
+        <circle id="bulb2"  class="bulb" cx="120" cy="140" r="9" fill="#555" stroke="#333" stroke-width="1"/>
+        <circle id="bulb3"  class="bulb" cx="80"  cy="210" r="9" fill="#555" stroke="#333" stroke-width="1"/>
+        <circle id="bulb4"  class="bulb" cx="140" cy="210" r="9" fill="#555" stroke="#333" stroke-width="1"/>
+        <circle id="bulb5"  class="bulb" cx="110" cy="245" r="9" fill="#555" stroke="#333" stroke-width="1"/>
+        <circle id="bulb6"  class="bulb" cx="60"  cy="290" r="9" fill="#555" stroke="#333" stroke-width="1"/>
+        <circle id="bulb7"  class="bulb" cx="160" cy="290" r="9" fill="#555" stroke="#333" stroke-width="1"/>
+        <circle id="bulb8"  class="bulb" cx="90"  cy="335" r="9" fill="#555" stroke="#333" stroke-width="1"/>
+        <circle id="bulb9"  class="bulb" cx="130" cy="335" r="9" fill="#555" stroke="#333" stroke-width="1"/>
+        <circle id="bulb10" class="bulb" cx="110" cy="355" r="9" fill="#555" stroke="#333" stroke-width="1"/>
+      </svg>
+      <div class="progress">
+        <div id="progress-text">0 / 11 tasks completed</div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <script>
-// ============ LEVELS ============
-const LEVELS = [
-  {
-    name: "Первые шаги",
-    grid: [
-      ['r','r'],
-      ['r','r']
-    ],
-    target: [
-      [null,'b'],
-      [null,'b']
-    ]
-  },
-  {
-    name: "Пополам",
-    grid: [
-      ['r','r','r','r'],
-      ['r','r','r','r'],
-      ['r','r','r','r'],
-      ['r','r','r','r']
-    ],
-    target: [
-      [null,null,'b','b'],
-      [null,null,'b','b'],
-      [null,null,'b','b'],
-      [null,null,'b','b']
-    ]
-  },
-  {
-    name: "Квадрат",
-    grid: [
-      ['r','r','r','r'],
-      ['r','r','r','r'],
-      ['r','r','r','r'],
-      ['r','r','r','r']
-    ],
-    target: [
-      [null,null,null,null],
-      [null,null,null,null],
-      [null,null,'r','r'],
-      [null,null,'r','r']
-    ]
-  },
-  {
-    name: "Три сгиба",
-    grid: [
-      ['r','r','r','r'],
-      ['r','r','r','r'],
-      ['r','r','r','r'],
-      ['r','r','r','r']
-    ],
-    target: [
-      [null,null,null,null],
-      [null,null,null,null],
-      ['b','b',null,null],
-      ['b','b',null,null]
-    ]
+  const totalTasks = 11;
+  const completed = new Set();
+  const bulbColors = ['#ff4444','#ffcc00','#44aaff','#44ff88','#ff66cc','#ffaa44','#66ffff','#aaff44','#ff88aa','#ffdd66'];
+
+  function normalize(s) {
+    return s.toLowerCase().trim().replace(/\s+/g, ' ');
   }
-];
 
-// ============ STATE ============
-let state = {
-  screen: 'menu',
-  levelIndex: 0,
-  grid: null,
-  history: [],
-  solved: false,
-  completed: JSON.parse(localStorage.getItem('origami_completed') || '[]')
-};
+  function checkOption(btn, isCorrect, taskNum) {
+    const task = document.getElementById('task' + taskNum);
+    const fb = document.getElementById('fb' + taskNum);
+    if (task.classList.contains('completed')) return;
 
-let arrowHitboxes = [];
+    task.querySelectorAll('.options button').forEach(b => b.disabled = true);
 
-// ============ HELPERS ============
-function flipColor(c) { return c === 'r' ? 'b' : 'r'; }
-
-function applyFold(grid, type, pos, dir) {
-  const rows = grid.length, cols = grid[0].length;
-  const newGrid = grid.map(row => row.map(cell => cell ? [...cell] : null));
-
-  if (type === 'v' && dir === 'left') {
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < pos; c++) {
-        if (!grid[r][c]) continue;
-        const target = 2 * pos - 1 - c;
-        const folded = grid[r][c].slice().reverse().map(flipColor);
-        newGrid[r][target] = [...folded, ...(newGrid[r][target] || [])];
-        newGrid[r][c] = null;
-      }
-    }
-  } else if (type === 'v' && dir === 'right') {
-    for (let r = 0; r < rows; r++) {
-      for (let c = pos; c < cols; c++) {
-        if (!grid[r][c]) continue;
-        const target = 2 * pos - 1 - c;
-        const folded = grid[r][c].slice().reverse().map(flipColor);
-        newGrid[r][target] = [...folded, ...(newGrid[r][target] || [])];
-        newGrid[r][c] = null;
-      }
-    }
-  } else if (type === 'h' && dir === 'top') {
-    for (let r = 0; r < pos; r++) {
-      for (let c = 0; c < cols; c++) {
-        if (!grid[r][c]) continue;
-        const target = 2 * pos - 1 - r;
-        const folded = grid[r][c].slice().reverse().map(flipColor);
-        newGrid[target][c] = [...folded, ...(newGrid[target][c] || [])];
-        newGrid[r][c] = null;
-      }
-    }
-  } else if (type === 'h' && dir === 'bottom') {
-    for (let r = pos; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        if (!grid[r][c]) continue;
-        const target = 2 * pos - 1 - r;
-        const folded = grid[r][c].slice().reverse().map(flipColor);
-        newGrid[target][c] = [...folded, ...(newGrid[target][c] || [])];
-        newGrid[r][c] = null;
-      }
+    if (isCorrect) {
+      btn.classList.add('correct');
+      fb.textContent = '✅ Correct! The bulb lights up!';
+      fb.className = 'feedback ok';
+      task.classList.add('completed');
+      lightBulb(taskNum);
+    } else {
+      btn.classList.add('wrong');
+      task.querySelectorAll('.options button').forEach(b => {
+        if (b.getAttribute('onclick').includes('true')) b.classList.add('correct');
+      });
+      fb.textContent = '❌ Not quite. The correct answer is highlighted in green.';
+      fb.className = 'feedback err';
     }
   }
 
-  return newGrid;
-}
+  function checkTask(taskNum) {
+    const task = document.getElementById('task' + taskNum);
+    const fb = document.getElementById('fb' + taskNum);
+    if (task.classList.contains('completed')) return;
 
-function getValidFolds() {
-  const grid = state.grid;
-  const rows = grid.length, cols = grid[0].length;
-  const folds = [];
+    const inputs = task.querySelectorAll('input.blank');
+    let allCorrect = true;
 
-  for (let pos = 1; pos < cols; pos++) {
-    if (pos <= Math.floor(cols / 2) && hasCellsInCols(0, pos))
-      folds.push({ type: 'v', pos, dir: 'left' });
-    if (pos >= Math.ceil(cols / 2) && hasCellsInCols(pos, cols))
-      folds.push({ type: 'v', pos, dir: 'right' });
-  }
-  for (let pos = 1; pos < rows; pos++) {
-    if (pos <= Math.floor(rows / 2) && hasCellsInRows(0, pos))
-      folds.push({ type: 'h', pos, dir: 'top' });
-    if (pos >= Math.ceil(rows / 2) && hasCellsInRows(pos, rows))
-      folds.push({ type: 'h', pos, dir: 'bottom' });
-  }
-  return folds;
-}
+    inputs.forEach(inp => {
+      const val = normalize(inp.value);
+      const answers = inp.dataset.answers.split('|').map(a => normalize(a));
+      const correct = answers.includes(val);
+      inp.classList.remove('correct', 'wrong');
+      inp.classList.add(correct ? 'correct' : 'wrong');
+      if (!correct) allCorrect = false;
+    });
 
-function hasCellsInCols(cStart, cEnd) {
-  for (let r = 0; r < state.grid.length; r++)
-    for (let c = cStart; c < cEnd; c++)
-      if (state.grid[r][c]) return true;
-  return false;
-}
-
-function hasCellsInRows(rStart, rEnd) {
-  for (let r = rStart; r < rEnd; r++)
-    for (let c = 0; c < state.grid[0].length; c++)
-      if (state.grid[r][c]) return true;
-  return false;
-}
-
-function isSolved() {
-  const target = LEVELS[state.levelIndex].target;
-  if (state.grid.length !== target.length) return false;
-  if (state.grid[0].length !== target[0].length) return false;
-  for (let r = 0; r < target.length; r++) {
-    for (let c = 0; c < target[0].length; c++) {
-      const cell = state.grid[r][c];
-      const visible = cell ? cell[0] : null;
-      if (visible !== target[r][c]) return false;
-    }
-  }
-  return true;
-}
-
-// ============ RENDERING ============
-function showMenu() {
-  state.screen = 'menu';
-  const app = document.getElementById('app');
-  let levelsHtml = '';
-  LEVELS.forEach((_, i) => {
-    const done = state.completed.includes(i);
-    levelsHtml += `<button data-level="${i}" class="${done ? 'done' : ''}">${i + 1}</button>`;
-  });
-  app.innerHTML = `
-    <h1>✂️ Origami Fold</h1>
-    <div class="menu">
-      <button id="playBtn">Играть</button>
-    </div>
-    <div class="levels">${levelsHtml}</div>
-  `;
-
-  document.getElementById('playBtn').onclick = () => {
-    let next = 0;
-    for (let i = 0; i < LEVELS.length; i++) {
-      if (!state.completed.includes(i)) { next = i; break; }
-      next = i;
-    }
-    startLevel(next);
-  };
-
-  app.querySelectorAll('.levels button').forEach(btn => {
-    btn.onclick = () => startLevel(parseInt(btn.dataset.level));
-  });
-}
-
-function startLevel(index) {
-  state.levelIndex = index;
-  state.grid = LEVELS[index].grid.map(row => row.map(c => [c]));
-  state.history = [];
-  state.solved = false;
-  state.screen = 'play';
-  renderPlay();
-}
-
-function renderPlay() {
-  const app = document.getElementById('app');
-  const level = LEVELS[state.levelIndex];
-
-  const tRows = level.target.length, tCols = level.target[0].length;
-  const tCell = Math.max(8, Math.min(24, Math.floor(80 / Math.max(tRows, tCols))));
-  let targetHtml = `<div class="target-grid" style="grid-template-columns: repeat(${tCols}, ${tCell}px);">`;
-  for (let r = 0; r < tRows; r++) {
-    for (let c = 0; c < tCols; c++) {
-      const t = level.target[r][c];
-      const bg = t === 'r' ? '#e74c3c' : t === 'b' ? '#3498db' : '#f0f0f0';
-      targetHtml += `<div style="width:${tCell}px;height:${tCell}px;background:${bg};"></div>`;
-    }
-  }
-  targetHtml += '</div>';
-
-  app.innerHTML = `
-    <div class="level-title">Уровень ${state.levelIndex + 1}: ${level.name}</div>
-    <div class="target-preview">
-      <span>Цель:</span>${targetHtml}
-    </div>
-    <canvas id="canvas" width="500" height="500"></canvas>
-    <div id="solvedBox"></div>
-    <div class="controls">
-      <button id="backBtn">← Меню</button>
-      <button id="undoBtn">Отменить</button>
-      <button id="resetBtn">Сброс</button>
-    </div>
-  `;
-
-  drawPlay();
-  updateSolvedBox();
-
-  document.getElementById('backBtn').onclick = showMenu;
-  document.getElementById('undoBtn').onclick = undo;
-  document.getElementById('resetBtn').onclick = () => startLevel(state.levelIndex);
-
-  const canvas = document.getElementById('canvas');
-  canvas.onclick = handleCanvasClick;
-  canvas.onmousemove = handleCanvasMove;
-  canvas.onmouseleave = () => { canvas.style.cursor = 'default'; };
-
-  updateUndoButton();
-}
-
-function updateUndoButton() {
-  const btn = document.getElementById('undoBtn');
-  if (btn) btn.disabled = state.history.length === 0;
-}
-
-function updateSolvedBox() {
-  const box = document.getElementById('solvedBox');
-  if (!box) return;
-  if (state.solved) {
-    const isLast = state.levelIndex === LEVELS.length - 1;
-    box.innerHTML = `
-      <div class="solved">
-        🎉 Уровень пройден!
-        <br>
-        <button id="nextBtn">${isLast ? 'В меню' : 'Следующий уровень →'}</button>
-      </div>
-    `;
-    document.getElementById('nextBtn').onclick = () => {
-      if (isLast) showMenu();
-      else startLevel(state.levelIndex + 1);
-    };
-  } else {
-    box.innerHTML = '';
-  }
-}
-
-function drawPlay() {
-  const canvas = document.getElementById('canvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  const W = canvas.width, H = canvas.height;
-  ctx.clearRect(0, 0, W, H);
-
-  const grid = state.grid;
-  const rows = grid.length, cols = grid[0].length;
-  const gridSize = Math.min(W, H) * 0.72;
-  const cellSize = Math.min(gridSize / cols, gridSize / rows);
-  const totalW = cellSize * cols;
-  const totalH = cellSize * rows;
-  const ox = (W - totalW) / 2;
-  const oy = (H - totalH) / 2;
-
-  // Draw cells
-  for (let r = 0; r < rows; r++) {
-    for (let c = 0; c < cols; c++) {
-      const x = ox + c * cellSize;
-      const y = oy + r * cellSize;
-      const cell = grid[r][c];
-      if (cell) {
-        ctx.fillStyle = cell[0] === 'r' ? '#e74c3c' : '#3498db';
-        ctx.fillRect(x + 1, y + 1, cellSize - 2, cellSize - 2);
-      } else {
-        ctx.fillStyle = '#f0f0f0';
-        ctx.fillRect(x + 1, y + 1, cellSize - 2, cellSize - 2);
-      }
-      ctx.strokeStyle = '#ddd';
-      ctx.lineWidth = 1;
-      ctx.strokeRect(x + 1, y + 1, cellSize - 2, cellSize - 2);
+    if (allCorrect) {
+      fb.textContent = taskNum === 11 ? '🌟 Perfect! The star is shining! 🌟' : '✅ All correct! The bulb lights up!';
+      fb.className = 'feedback ok';
+      task.classList.add('completed');
+      const cb = task.querySelector('.check-btn');
+      if (cb) cb.disabled = true;
+      if (taskNum === 11) lightStar();
+      else lightBulb(taskNum);
+    } else {
+      fb.textContent = '❌ Some answers are incorrect. Check the red fields and try again.';
+      fb.className = 'feedback err';
     }
   }
 
-  // Draw fold lines and arrows
-  arrowHitboxes = [];
-  const folds = getValidFolds();
+  function lightBulb(num, isTeacher, btn) {
+    if (completed.has(num)) return;
 
-  const vPositions = new Set();
-  const hPositions = new Set();
-  for (const f of folds) {
-    if (f.type === 'v') vPositions.add(f.pos);
-    else hPositions.add(f.pos);
+    const bulb = document.getElementById('bulb' + num);
+    if (bulb) {
+      bulb.classList.add('lit');
+      bulb.setAttribute('fill', bulbColors[num - 1] || '#ffd700');
+    }
+
+    if (isTeacher) {
+      const task = document.getElementById('task' + num);
+      const fb = document.getElementById('fb' + num);
+      task.classList.add('completed');
+      if (btn) btn.disabled = true;
+      fb.textContent = '🌟 Well done! The bulb lights up!';
+      fb.className = 'feedback ok';
+    }
+
+    completed.add(num);
+    updateProgress();
   }
 
-  // Vertical fold lines
-  for (const pos of vPositions) {
-    const x = ox + pos * cellSize;
-    ctx.strokeStyle = '#ff9800';
-    ctx.lineWidth = 3;
-    ctx.setLineDash([8, 8]);
-    ctx.beginPath();
-    ctx.moveTo(x, oy);
-    ctx.lineTo(x, oy + totalH);
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    const cy = oy + totalH / 2;
-
-    if (folds.some(f => f.type === 'v' && f.pos === pos && f.dir === 'left')) {
-      drawArrow(ctx, x - 48, cy, x - 14, cy);
-      arrowHitboxes.push({ x: x - 56, y: cy - 18, w: 50, h: 36, fold: { type: 'v', pos, dir: 'left' } });
-    }
-    if (folds.some(f => f.type === 'v' && f.pos === pos && f.dir === 'right')) {
-      drawArrow(ctx, x + 48, cy, x + 14, cy);
-      arrowHitboxes.push({ x: x + 6, y: cy - 18, w: 50, h: 36, fold: { type: 'v', pos, dir: 'right' } });
-    }
+  function lightStar() {
+    const star = document.getElementById('star');
+    star.setAttribute('fill', '#ffd700');
+    star.style.filter = 'url(#glow)';
+    star.classList.add('lit');
+    completed.add(11);
+    updateProgress();
   }
 
-  // Horizontal fold lines
-  for (const pos of hPositions) {
-    const y = oy + pos * cellSize;
-    ctx.strokeStyle = '#ff9800';
-    ctx.lineWidth = 3;
-    ctx.setLineDash([8, 8]);
-    ctx.beginPath();
-    ctx.moveTo(ox, y);
-    ctx.lineTo(ox + totalW, y);
-    ctx.stroke();
-    ctx.setLineDash([]);
+  function updateProgress() {
+    const count = completed.size;
+    document.getElementById('progress-text').textContent = count + ' / ' + totalTasks + ' tasks completed';
+    document.getElementById('progress-fill').style.width = (count / totalTasks * 100) + '%';
 
-    const cx = ox + totalW / 2;
-
-    if (folds.some(f => f.type === 'h' && f.pos === pos && f.dir === 'top')) {
-      drawArrow(ctx, cx, y - 48, cx, y - 14);
-      arrowHitboxes.push({ x: cx - 18, y: y - 56, w: 36, h: 50, fold: { type: 'h', pos, dir: 'top' } });
-    }
-    if (folds.some(f => f.type === 'h' && f.pos === pos && f.dir === 'bottom')) {
-      drawArrow(ctx, cx, y + 48, cx, y + 14);
-      arrowHitboxes.push({ x: cx - 18, y: y + 6, w: 36, h: 50, fold: { type: 'h', pos, dir: 'bottom' } });
+    if (count === totalTasks) {
+      setTimeout(() => {
+        alert('🎄🎉 MERRY CHRISTMAS! You completed all the tasks! 🎉🎄');
+      }, 500);
     }
   }
-}
-
-function drawArrow(ctx, x1, y1, x2, y2) {
-  const angle = Math.atan2(y2 - y1, x2 - x1);
-  const headLen = 16;
-  ctx.fillStyle = '#ff9800';
-  ctx.strokeStyle = '#ff9800';
-  ctx.lineWidth = 4;
-  ctx.lineCap = 'round';
-
-  ctx.beginPath();
-  ctx.moveTo(x1, y1);
-  ctx.lineTo(x2 - Math.cos(angle) * headLen * 0.5, y2 - Math.sin(angle) * headLen * 0.5);
-  ctx.stroke();
-
-  ctx.beginPath();
-  ctx.moveTo(x2, y2);
-  ctx.lineTo(x2 - headLen * Math.cos(angle - 0.5), y2 - headLen * Math.sin(angle - 0.5));
-  ctx.lineTo(x2 - headLen * Math.cos(angle + 0.5), y2 - headLen * Math.sin(angle + 0.5));
-  ctx.closePath();
-  ctx.fill();
-}
-
-// ============ INTERACTION ============
-function handleCanvasClick(e) {
-  if (state.solved) return;
-  const canvas = document.getElementById('canvas');
-  const rect = canvas.getBoundingClientRect();
-  const scaleX = canvas.width / rect.width;
-  const scaleY = canvas.height / rect.height;
-  const mx = (e.clientX - rect.left) * scaleX;
-  const my = (e.clientY - rect.top) * scaleY;
-
-  for (const hb of arrowHitboxes) {
-    if (mx >= hb.x && mx <= hb.x + hb.w && my >= hb.y && my <= hb.y + hb.h) {
-      doFold(hb.fold);
-      return;
-    }
-  }
-}
-
-function handleCanvasMove(e) {
-  const canvas = document.getElementById('canvas');
-  const rect = canvas.getBoundingClientRect();
-  const scaleX = canvas.width / rect.width;
-  const scaleY = canvas.height / rect.height;
-  const mx = (e.clientX - rect.left) * scaleX;
-  const my = (e.clientY - rect.top) * scaleY;
-
-  let hover = false;
-  for (const hb of arrowHitboxes) {
-    if (mx >= hb.x && mx <= hb.x + hb.w && my >= hb.y && my <= hb.y + hb.h) {
-      hover = true;
-      break;
-    }
-  }
-  canvas.style.cursor = hover ? 'pointer' : 'default';
-}
-
-function doFold(fold) {
-  state.history.push(state.grid.map(row => row.map(cell => cell ? [...cell] : null)));
-  state.grid = applyFold(state.grid, fold.type, fold.pos, fold.dir);
-  state.solved = isSolved();
-
-  if (state.solved && !state.completed.includes(state.levelIndex)) {
-    state.completed.push(state.levelIndex);
-    localStorage.setItem('origami_completed', JSON.stringify(state.completed));
-  }
-
-  drawPlay();
-  updateSolvedBox();
-  updateUndoButton();
-}
-
-function undo() {
-  if (state.history.length === 0) return;
-  state.grid = state.history.pop();
-  state.solved = isSolved();
-  drawPlay();
-  updateSolvedBox();
-  updateUndoButton();
-}
-
-// ============ START ============
-showMenu();
 </script>
 </body>
 </html>
