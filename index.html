@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>🎄 Christmas & New Year English Adventure</title>
+  <title>🎄 Christmas &amp; New Year English Adventure</title>
   <style>
     :root {
       --xmas-red: #d92626;
@@ -31,7 +31,6 @@
       padding-bottom: 60px;
     }
 
-    /* Header */
     header {
       background: linear-gradient(135deg, var(--xmas-dark-red), var(--xmas-red), #e63946);
       color: #fff;
@@ -56,7 +55,6 @@
       font-weight: 500;
     }
 
-    /* Main Layout */
     .container {
       max-width: 1320px;
       margin: 28px auto;
@@ -67,7 +65,6 @@
       align-items: start;
     }
 
-    /* Tasks Column */
     .tasks-column {
       display: flex;
       flex-direction: column;
@@ -127,7 +124,6 @@
       line-height: 1.45;
     }
 
-    /* Dish description box */
     .dish-box {
       background: #fff5f5;
       border: 2px dashed #ff9999;
@@ -139,7 +135,6 @@
       color: #3d1e1e;
     }
 
-    /* Radio & Options */
     .options-list {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -171,7 +166,6 @@
       font-weight: 700;
     }
 
-    /* Grammar inputs */
     .sentence-row {
       background: #fffafa;
       border: 1.5px solid #ffdada;
@@ -204,7 +198,7 @@
       font-weight: 700;
       color: var(--xmas-dark-red);
       background: #fff;
-      min-width: 145px;
+      min-width: 155px;
       outline: none;
       transition: border 0.2s, box-shadow 0.2s;
     }
@@ -229,7 +223,6 @@
       color: #c62828;
     }
 
-    /* Buttons */
     .btn-group {
       display: flex;
       flex-wrap: wrap;
@@ -280,7 +273,6 @@
       color: #fff;
     }
 
-    /* Speaking questions */
     .speaking-list {
       list-style: none;
       margin-bottom: 14px;
@@ -296,7 +288,6 @@
       color: #3d1f1f;
     }
 
-    /* Reading Box */
     .reading-passage {
       background: #fffdf5;
       border: 2px solid var(--xmas-gold);
@@ -315,7 +306,6 @@
       font-size: 1.15rem;
     }
 
-    /* Right Sticky Tree Column */
     .tree-column {
       position: sticky;
       top: 20px;
@@ -355,7 +345,6 @@
       position: relative;
     }
 
-    /* Ornaments SVG styling */
     .ornament-unlit {
       fill: #b8b8b8;
       stroke: #7a7a7a;
@@ -434,12 +423,12 @@
         <div class="task-title">Guess Where This Holiday Dish Is Prepared!</div>
         <div class="task-instruction">Read the description of the traditional holiday dish and choose the country where it is prepared.</div>
         <div class="dish-box">
-          🍞 <strong>Dish Description:</strong> This sweet, tall, dome-shaped bread is baked with raisins and candied fruit. It is soft, fluffy, and usually sliced and served with warm coffee or sparkling wine on Christmas Eve and Christmas Day in its home country.
+          🍞 <strong>Dish Description:</strong> This dense, sweet Christmas bread is filled with raisins, candied fruit, and a rich marzipan centre. It is traditionally baked in December, heavily dusted with powdered sugar to look like snow, and sliced for the whole family during the winter holidays.
         </div>
         <div class="options-list">
-          <label class="option-label"><input type="radio" name="q1" value="wrong"><span>A) Germany</span></label>
-          <label class="option-label"><input type="radio" name="q1" value="correct"><span>B) Italy (Panettone)</span></label>
-          <label class="option-label"><input type="radio" name="q1" value="wrong"><span>C) Mexico</span></label>
+          <label class="option-label"><input type="radio" name="q1" value="wrong"><span>A) Italy</span></label>
+          <label class="option-label"><input type="radio" name="q1" value="wrong"><span>B) Spain</span></label>
+          <label class="option-label"><input type="radio" name="q1" value="correct"><span>C) Germany</span></label>
           <label class="option-label"><input type="radio" name="q1" value="wrong"><span>D) Norway</span></label>
         </div>
         <div class="btn-group">
@@ -456,13 +445,13 @@
         <div class="task-title">Guess Where This Holiday Dish Is Prepared!</div>
         <div class="task-instruction">Read the description of the second holiday dish and choose the right country.</div>
         <div class="dish-box">
-          🎂 <strong>Dish Description:</strong> This festive dessert is made from a rolled sponge cake filled with creamy buttercream and decorated to look like a real wooden log dusted with powdered sugar "snow", meringue mushrooms, and little chocolate figures.
+          🍮 <strong>Dish Description:</strong> This dark, round dessert is made from dried fruits, nuts, spices, and breadcrumbs, then steamed for several hours. On Christmas Day, it is often flambéed with brandy and served warm with custard or brandy butter.
         </div>
         <div class="options-list">
           <label class="option-label"><input type="radio" name="q2" value="wrong"><span>A) Japan</span></label>
-          <label class="option-label"><input type="radio" name="q2" value="wrong"><span>B) Greece</span></label>
-          <label class="option-label"><input type="radio" name="q2" value="correct"><span>C) France (Bûche de Noël)</span></label>
-          <label class="option-label"><input type="radio" name="q2" value="wrong"><span>D) Australia</span></label>
+          <label class="option-label"><input type="radio" name="q2" value="correct"><span>B) United Kingdom</span></label>
+          <label class="option-label"><input type="radio" name="q2" value="wrong"><span>C) Greece</span></label>
+          <label class="option-label"><input type="radio" name="q2" value="wrong"><span>D) Brazil</span></label>
         </div>
         <div class="btn-group">
           <button class="btn btn-check" onclick="checkTask2()">✨ Check Answer</button>
@@ -476,31 +465,31 @@
           <span class="task-badge">Task 3 • Grammar</span>
         </div>
         <div class="task-title">Put the Verb into the Correct Tense (Set 1)</div>
-        <div class="task-instruction">Complete the 5 sentences using Present Simple, Present Continuous, Past Simple, Past Continuous, or Present Perfect.</div>
+        <div class="task-instruction">Complete the 5 sentences using Present Simple, Present Continuous, Past Simple, Past Continuous, or Present Perfect. Write the full verb form.</div>
 
         <div class="sentence-row" id="s3-1">
           <span>1. Every December, people around the world</span>
-          <input class="verb-input" type="text" placeholder="decorate">
+          <input class="verb-input" type="text" placeholder="verb form">
           <span>(decorate) their homes with lights and tinsel.</span>
         </div>
         <div class="sentence-row" id="s3-2">
           <span>2. Look! The children</span>
-          <input class="verb-input" type="text" placeholder="are making">
+          <input class="verb-input" type="text" placeholder="verb form">
           <span>(make) paper snowflakes right now.</span>
         </div>
         <div class="sentence-row" id="s3-3">
           <span>3. Last night, we</span>
-          <input class="verb-input" type="text" placeholder="watched">
+          <input class="verb-input" type="text" placeholder="verb form">
           <span>(watch) a classic Christmas movie by the fireplace.</span>
         </div>
         <div class="sentence-row" id="s3-4">
           <span>4. While my mother</span>
-          <input class="verb-input" type="text" placeholder="was baking">
+          <input class="verb-input" type="text" placeholder="verb form">
           <span>(bake) gingerbread cookies, the doorbell suddenly rang.</span>
         </div>
         <div class="sentence-row" id="s3-5">
           <span>5. I</span>
-          <input class="verb-input" type="text" placeholder="have already bought">
+          <input class="verb-input" type="text" placeholder="verb form">
           <span>(already / buy) a special New Year gift for my best friend.</span>
         </div>
 
@@ -520,27 +509,27 @@
 
         <div class="sentence-row" id="s4-1">
           <span>1. My brother usually</span>
-          <input class="verb-input" type="text" placeholder="hangs">
+          <input class="verb-input" type="text" placeholder="verb form">
           <span>(hang) the star on top of the tree.</span>
         </div>
         <div class="sentence-row" id="s4-2">
           <span>2. Listen! The choir</span>
-          <input class="verb-input" type="text" placeholder="is singing">
+          <input class="verb-input" type="text" placeholder="verb form">
           <span>(sing) my favourite carol outside.</span>
         </div>
         <div class="sentence-row" id="s4-3">
           <span>3. Two days ago, Santa's elves</span>
-          <input class="verb-input" type="text" placeholder="wrapped">
+          <input class="verb-input" type="text" placeholder="verb form">
           <span>(wrap) hundreds of presents in the workshop.</span>
         </div>
         <div class="sentence-row" id="s4-4">
           <span>4. It</span>
-          <input class="verb-input" type="text" placeholder="was snowing">
+          <input class="verb-input" type="text" placeholder="verb form">
           <span>(snow) heavily when we left the house this morning.</span>
         </div>
         <div class="sentence-row" id="s4-5">
           <span>5. She</span>
-          <input class="verb-input" type="text" placeholder="has never seen">
+          <input class="verb-input" type="text" placeholder="verb form">
           <span>(never / see) so many bright fireworks in her life.</span>
         </div>
 
@@ -560,27 +549,27 @@
 
         <div class="sentence-row" id="s5-1">
           <span>1. Snow usually</span>
-          <input class="verb-input" type="text" placeholder="covers">
+          <input class="verb-input" type="text" placeholder="verb form">
           <span>(cover) the streets in our town in January.</span>
         </div>
         <div class="sentence-row" id="s5-2">
           <span>2. At the moment, my dad</span>
-          <input class="verb-input" type="text" placeholder="is roasting">
+          <input class="verb-input" type="text" placeholder="verb form">
           <span>(roast) turkey for our festive dinner.</span>
         </div>
         <div class="sentence-row" id="s5-3">
           <span>3. We</span>
-          <input class="verb-input" type="text" placeholder="sent">
+          <input class="verb-input" type="text" placeholder="verb form">
           <span>(send) New Year postcards to our grandparents last week.</span>
         </div>
         <div class="sentence-row" id="s5-4">
           <span>4. While the kids</span>
-          <input class="verb-input" type="text" placeholder="were building">
+          <input class="verb-input" type="text" placeholder="verb form">
           <span>(build) a snowman in the yard, it started to get dark.</span>
         </div>
         <div class="sentence-row" id="s5-5">
           <span>5. They</span>
-          <input class="verb-input" type="text" placeholder="have just finished">
+          <input class="verb-input" type="text" placeholder="verb form">
           <span>(just / finish) writing their Christmas wish lists.</span>
         </div>
 
@@ -600,27 +589,27 @@
 
         <div class="sentence-row" id="s6-1">
           <span>1. My parents always</span>
-          <input class="verb-input" type="text" placeholder="exchange">
+          <input class="verb-input" type="text" placeholder="verb form">
           <span>(exchange) small gifts at midnight on New Year's Eve.</span>
         </div>
         <div class="sentence-row" id="s6-2">
           <span>2. Look outside! A huge snowflake</span>
-          <input class="verb-input" type="text" placeholder="is falling">
+          <input class="verb-input" type="text" placeholder="verb form">
           <span>(fall) right onto the window.</span>
         </div>
         <div class="sentence-row" id="s6-3">
           <span>3. Last Christmas, my cousin</span>
-          <input class="verb-input" type="text" placeholder="came">
+          <input class="verb-input" type="text" placeholder="verb form">
           <span>(come) to visit us from London.</span>
         </div>
         <div class="sentence-row" id="s6-4">
           <span>4. While everyone</span>
-          <input class="verb-input" type="text" placeholder="was counting">
+          <input class="verb-input" type="text" placeholder="verb form">
           <span>(count) down the last seconds, the clock struck twelve.</span>
         </div>
         <div class="sentence-row" id="s6-5">
           <span>5. Our town</span>
-          <input class="verb-input" type="text" placeholder="has changed">
+          <input class="verb-input" type="text" placeholder="verb form">
           <span>(change) a lot since last winter — there are new lights everywhere!</span>
         </div>
 
@@ -718,19 +707,19 @@
 
         <div class="sentence-row" id="r11-1">
           <span>1. Where was Clara walking on Christmas Eve?</span>
-          <input class="verb-input" style="min-width: 240px;" type="text" placeholder="through the snowy park">
+          <input class="verb-input" style="min-width: 240px;" type="text" placeholder="Your answer...">
         </div>
         <div class="sentence-row" id="r11-2">
           <span>2. What was knitted into the cuff of the red mitten?</span>
-          <input class="verb-input" style="min-width: 240px;" type="text" placeholder="tiny golden bells">
+          <input class="verb-input" style="min-width: 240px;" type="text" placeholder="Your answer...">
         </div>
         <div class="sentence-row" id="r11-3">
           <span>3. Who led Clara to the cozy little bakery?</span>
-          <input class="verb-input" style="min-width: 240px;" type="text" placeholder="a friendly spotted dog">
+          <input class="verb-input" style="min-width: 240px;" type="text" placeholder="Your answer...">
         </div>
         <div class="sentence-row" id="r11-4">
           <span>4. What does the old baker give to people who find a red mitten?</span>
-          <input class="verb-input" style="min-width: 240px;" type="text" placeholder="a warm loaf of cinnamon bread">
+          <input class="verb-input" style="min-width: 240px;" type="text" placeholder="Your answer...">
         </div>
 
         <div class="btn-group">
@@ -767,14 +756,10 @@
         <div class="tree-counter" id="tree-counter">Lights Lit: 0 / 12</div>
 
         <div class="svg-tree-wrapper">
-          <!-- Custom SVG matching the reference image style -->
           <svg viewBox="0 0 400 520" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-            <!-- Ground base -->
             <ellipse cx="200" cy="498" rx="55" ry="10" fill="#2f5b26" />
-            <!-- Trunk -->
             <path d="M182 395 L218 395 L222 492 L178 492 Z" fill="#7c3f14" />
 
-            <!-- Tree Tier 4 (Bottom widest) -->
             <path d="M200 265 
                      L80 398 Q95 400 115 394 
                      L65 408 Q85 410 105 405
@@ -786,10 +771,8 @@
                      Q325 418 352 416 L295 405
                      Q315 410 335 408 L295 394
                      Q315 400 330 398 Z" fill="#8ab833" />
-            <!-- Dark green shadow tier 4 -->
             <path d="M155 320 Q175 348 200 332 Q225 348 245 320 L315 378 Q290 365 275 355 Q260 372 240 355 Q220 378 200 352 Q180 378 160 355 Q140 372 125 355 Q110 365 85 378 Z" fill="#37632a" />
 
-            <!-- Tree Tier 3 (Middle-Lower) -->
             <path d="M200 190
                      L105 305 Q122 306 138 298
                      L82 332 Q105 332 125 322
@@ -799,10 +782,8 @@
                      Q260 336 302 342 L275 322
                      Q295 332 318 332 L262 298
                      Q278 306 295 305 Z" fill="#8ab833" />
-            <!-- Dark green shadow tier 3 -->
             <path d="M145 250 Q170 272 200 258 Q230 272 255 250 L292 302 Q268 288 252 278 Q238 294 220 282 Q208 296 195 278 Q175 295 158 280 Q142 292 128 282 Q115 288 108 302 Z" fill="#37632a" />
 
-            <!-- Tree Tier 2 (Upper-Middle) -->
             <path d="M200 125
                      L130 238 Q148 238 162 230
                      L115 268 Q138 266 155 256
@@ -812,10 +793,8 @@
                      Q235 270 268 275 L245 256
                      Q262 266 285 268 L238 230
                      Q252 238 270 238 Z" fill="#8ab833" />
-            <!-- Dark green shadow tier 2 -->
             <path d="M158 185 Q180 205 200 192 Q220 205 242 185 L272 238 Q250 225 240 218 Q225 230 210 220 Q200 232 190 220 Q175 230 160 218 Q148 228 128 238 Z" fill="#37632a" />
 
-            <!-- Tree Tier 1 (Top cone) -->
             <path d="M200 68
                      L140 168 Q158 168 172 162
                      L132 190 Q160 188 185 182
@@ -823,10 +802,8 @@
                      Q210 188 230 195 L215 182
                      Q240 188 268 190 L228 162
                      Q242 168 260 168 Z" fill="#8ab833" />
-            <!-- Dark green shadow tier 1 -->
             <path d="M175 128 Q190 142 200 134 Q210 142 225 128 L245 165 Q228 155 218 150 Q208 160 200 152 Q192 160 182 150 Q172 155 155 165 Z" fill="#37632a" />
 
-            <!-- Decorative curly pine lines -->
             <g stroke="#26471d" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.75">
               <path d="M160 148 q6 -6 12 0 q6 6 12 0" />
               <path d="M230 152 q6 -6 12 0 q6 6 10 0" />
@@ -838,7 +815,6 @@
               <path d="M265 368 q6 -6 12 0 q6 6 10 0" />
             </g>
 
-            <!-- Small white snow dots -->
             <g fill="#ffffff" opacity="0.85">
               <circle cx="190" cy="108" r="2.5"/>
               <circle cx="222" cy="118" r="2.5"/>
@@ -854,73 +830,60 @@
               <circle cx="305" cy="395" r="2.5"/>
             </g>
 
-            <!-- TOP STAR (Interactive Element #11) -->
             <g id="tree-star" class="star-unlit">
               <polygon points="200,18 212,50 246,52 220,74 229,108 200,89 171,108 180,74 154,52 188,50" />
             </g>
 
-            <!-- INTERACTIVE ORNAMENTS (1 to 10 + 12) -->
-            <!-- Ornament 1 (Task 1) -->
             <g id="orn-1" onclick="scrollToCard(1)" style="cursor:pointer">
               <circle class="ornament-unlit" cx="188" cy="105" r="13" />
               <path d="M183 99 A8 8 0 0 1 193 99" stroke="#fff" stroke-width="2.5" fill="none" opacity="0.6" />
             </g>
 
-            <!-- Ornament 2 (Task 2) -->
             <g id="orn-2" onclick="scrollToCard(2)" style="cursor:pointer">
               <circle class="ornament-unlit" cx="235" cy="140" r="13" />
               <path d="M230 134 A8 8 0 0 1 240 134" stroke="#fff" stroke-width="2.5" fill="none" opacity="0.6" />
             </g>
 
-            <!-- Ornament 3 (Task 3) -->
             <g id="orn-3" onclick="scrollToCard(3)" style="cursor:pointer">
               <circle class="ornament-unlit" cx="158" cy="182" r="13" />
               <path d="M153 176 A8 8 0 0 1 163 176" stroke="#fff" stroke-width="2.5" fill="none" opacity="0.6" />
             </g>
 
-            <!-- Ornament 4 (Task 4) -->
             <g id="orn-4" onclick="scrollToCard(4)" style="cursor:pointer">
               <circle class="ornament-unlit" cx="240" cy="195" r="13" />
               <path d="M235 189 A8 8 0 0 1 245 189" stroke="#fff" stroke-width="2.5" fill="none" opacity="0.6" />
             </g>
 
-            <!-- Ornament 5 (Task 5) -->
             <g id="orn-5" onclick="scrollToCard(5)" style="cursor:pointer">
               <circle class="ornament-unlit" cx="195" cy="242" r="13" />
               <path d="M190 236 A8 8 0 0 1 200 236" stroke="#fff" stroke-width="2.5" fill="none" opacity="0.6" />
             </g>
 
-            <!-- Ornament 6 (Task 6) -->
             <g id="orn-6" onclick="scrollToCard(6)" style="cursor:pointer">
               <circle class="ornament-unlit" cx="145" cy="285" r="13" />
               <path d="M140 279 A8 8 0 0 1 150 279" stroke="#fff" stroke-width="2.5" fill="none" opacity="0.6" />
             </g>
 
-            <!-- Ornament 7 (Task 7) -->
             <g id="orn-7" onclick="scrollToCard(7)" style="cursor:pointer">
               <circle class="ornament-unlit" cx="252" cy="292" r="13" />
               <path d="M247 286 A8 8 0 0 1 257 286" stroke="#fff" stroke-width="2.5" fill="none" opacity="0.6" />
             </g>
 
-            <!-- Ornament 8 (Task 8) -->
             <g id="orn-8" onclick="scrollToCard(8)" style="cursor:pointer">
               <circle class="ornament-unlit" cx="185" cy="335" r="13" />
               <path d="M180 329 A8 8 0 0 1 190 329" stroke="#fff" stroke-width="2.5" fill="none" opacity="0.6" />
             </g>
 
-            <!-- Ornament 9 (Task 9) -->
             <g id="orn-9" onclick="scrollToCard(9)" style="cursor:pointer">
               <circle class="ornament-unlit" cx="130" cy="372" r="13" />
               <path d="M125 366 A8 8 0 0 1 135 366" stroke="#fff" stroke-width="2.5" fill="none" opacity="0.6" />
             </g>
 
-            <!-- Ornament 10 (Task 10) -->
             <g id="orn-10" onclick="scrollToCard(10)" style="cursor:pointer">
               <circle class="ornament-unlit" cx="265" cy="365" r="13" />
               <path d="M260 359 A8 8 0 0 1 270 359" stroke="#fff" stroke-width="2.5" fill="none" opacity="0.6" />
             </g>
 
-            <!-- Ornament 12 (Task 12 - Final center bauble) -->
             <g id="orn-12" onclick="scrollToCard(12)" style="cursor:pointer">
               <circle class="ornament-unlit" cx="205" cy="385" r="14" />
               <path d="M199 378 A9 9 0 0 1 211 378" stroke="#fff" stroke-width="2.5" fill="none" opacity="0.6" />
@@ -961,7 +924,6 @@
         const circle = orn.querySelector('circle');
         circle.classList.remove('ornament-unlit');
         circle.classList.add('ornament-lit');
-        // Alternate bright red and bright gold like the reference image
         const color = taskNum % 2 === 0 ? yellowColors[taskNum % yellowColors.length] : redColors[taskNum % redColors.length];
         circle.setAttribute('fill', color);
       }
@@ -991,7 +953,6 @@
       if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
-    // TASK 1 & 2 CHECKS
     function checkTask1() {
       const selected = document.querySelector('input[name="q1"]:checked');
       const fb = document.getElementById('fb-1');
@@ -1001,11 +962,11 @@
         return;
       }
       if (selected.value === 'correct') {
-        fb.textContent = '✅ Correct! Panettone is a famous Italian Christmas bread. The ornament is lit!';
+        fb.textContent = '✅ Correct! The ornament is lit!';
         fb.className = 'feedback-msg ok';
         lightOrnament(1);
       } else {
-        fb.textContent = '❌ Not quite. Think of a tall sweet bread with raisins from Southern Europe. Try again!';
+        fb.textContent = '❌ Not quite. Think of Central Europe. Try again!';
         fb.className = 'feedback-msg err';
       }
     }
@@ -1019,16 +980,15 @@
         return;
       }
       if (selected.value === 'correct') {
-        fb.textContent = '✅ Correct! Bûche de Noël (Yule Log) is a classic French Christmas dessert. Ornament lit!';
+        fb.textContent = '✅ Correct! Ornament lit!';
         fb.className = 'feedback-msg ok';
         lightOrnament(2);
       } else {
-        fb.textContent = '❌ Not quite. It is a famous rolled cake shaped like a wooden log from France. Try again!';
+        fb.textContent = '❌ Not quite. Think of an island country in Europe. Try again!';
         fb.className = 'feedback-msg err';
       }
     }
 
-    // GRAMMAR CHECKER (Tasks 3 - 6)
     function normalize(str) {
       return str
         .toLowerCase()
@@ -1099,7 +1059,6 @@
       }
     }
 
-    // TEACHER MANUAL APPROVAL (Tasks 7-10 & 12)
     function teacherLight(taskNum) {
       lightOrnament(taskNum);
       const btn = document.getElementById(`tbtn-${taskNum}`);
@@ -1109,7 +1068,6 @@
       }
     }
 
-    // TASK 11 READING CHECKER
     function checkTask11() {
       const checks = [
         { id: 'r11-1', keywords: ['park', 'snowy'] },
